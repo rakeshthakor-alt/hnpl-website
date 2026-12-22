@@ -25,6 +25,14 @@ Photos: copy a new photo into `tools/photos/`, point its spot at the file in
 `tools/manifest.json`, then run `python3 tools/imgproc.py && python3 tools/build.py`.
 Needs Python 3 with Pillow (`pip install Pillow`).
 
+## Brand colours
+Taken from the HNPCL logo (`assets/brand/hnpcl-logo.png`; the header and footer use the
+transparent mark `assets/brand/hnp-mark.png`):
+- Navy `#1b3260`: primary colour; deep navy `#0b1a36` for dark sections and text
+- Sun yellow `#f7d100`: accent on navy backgrounds
+- Bolt red `#b5302f`: accent on light backgrounds, where yellow would be too faint to read
+The logo file is small (about 86 px across); replace it with a vector (SVG) or large PNG for sharper rendering.
+
 ## Motion
 Two modes. **Full** is the complete experience. **Calm** is chosen automatically when the
 device asks for reduced motion (Windows: Settings > Accessibility > Visual effects >

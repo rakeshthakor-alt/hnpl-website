@@ -29,9 +29,7 @@ NAV = [("index.html", "Home", "Power for the coast", "home"),
 
 ARROW = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 WIRE_ARROW = f'<span class="arrow">{ARROW}{ARROW}</span>'
-MARK = ('<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" '
-        'stroke="currentColor" stroke-width="1.5"/><path d="M4 20c5-11 9-11 16 0s11 11 16 0" fill="none" stroke="currentColor" '
-        'stroke-width="1.5"/><path d="M20 1.5v37" stroke="currentColor" stroke-width="1.5"/></svg>')
+MARK = '<img class="brand-mark" src="assets/brand/hnp-mark.png" width="50" height="50" alt="">'
 
 
 def head(title, desc, fname):
@@ -42,12 +40,12 @@ def head(title, desc, fname):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0d0e0b">
+<meta name="theme-color" content="#1b3260">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="canonical" href="https://hindujanationalpower.com/{'' if fname == 'index.html' else fname}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230d0e0b'/%3E%3Cpath d='M4 20c5-11 9-11 16 0s11 11 16 0' fill='none' stroke='%23ff4a1c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/brand/hnp-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
@@ -103,7 +101,7 @@ FOOTER = f"""
     </div>
     <div class="footer-grid">
       <div class="f-col-1">
-        <h3 class="mono">Hinduja National Power Corporation Ltd.</h3>
+        <div class="footer-brand"><img src="assets/brand/hnp-mark.png" width="56" height="56" alt=""><span>Hinduja National Power<br>Corporation Ltd.</span></div>
         <p style="max-width:38ch;opacity:.75">A 1,040&nbsp;MW power station on the coast of Andhra Pradesh, and a member of the Hinduja Group.</p>
       </div>
       <div class="f-col-2">

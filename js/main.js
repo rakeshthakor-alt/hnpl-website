@@ -367,7 +367,7 @@ function hnpStart() {
         const hot = i === Math.floor(lines * 0.62);
         ctx.beginPath();
         ctx.lineWidth = hot ? 1.6 : 1;
-        ctx.strokeStyle = hot ? "rgba(255,74,28,0.95)" : `rgba(236,232,223,${0.06 + (i / lines) * 0.1})`;
+        ctx.strokeStyle = hot ? "rgba(247,209,0,0.95)" : `rgba(244,245,247,${0.06 + (i / lines) * 0.1})`;
         for (let x = 0; x <= w; x += 6) {
           const dx = x - mouse.sx, dy = y0 - mouse.sy;
           const near = Math.exp(-(dx * dx + dy * dy) / (2 * 180 * 180));
@@ -809,6 +809,24 @@ function hnpStart() {
   }
 
   /* ------------------------------------------------------------------------
+     Header: slides away while reading down, returns on the way back up
+     ------------------------------------------------------------------------ */
+  function initNav() {
+    const nav = $(".nav");
+    if (!nav) return;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      nav.classList.toggle("is-scrolled", y > 10);
+      if (!menuOpen) nav.classList.toggle("is-hidden", y > 160 && y > last + 2 ? true : y < last - 2 ? false : nav.classList.contains("is-hidden"));
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    nav.addEventListener("focusin", () => nav.classList.remove("is-hidden"));
+    onScroll();
+  }
+
+  /* ------------------------------------------------------------------------
      Motion switch + notice
      ------------------------------------------------------------------------ */
   function initMotionSwitch() {
@@ -842,6 +860,7 @@ function hnpStart() {
   if (yearEl) yearEl.textContent = new Date().getFullYear();
   initClocks();
   initMotionSwitch();
+  initNav();
   initReveals();
   ({ home, project, investors, contact })[PAGE]?.();
 
